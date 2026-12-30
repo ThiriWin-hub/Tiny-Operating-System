@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Explore Tiny OS, a custom x86 operating system developed using C and Assembly by Thiri Win.">
+
+    <title>Tiny Operating System | Thiri Win</title>
+
+    <link rel="icon"
+          href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%23795bb0'/%3E%3Cpath d='m15 21 12 11-12 11m17 0h17' fill='none' stroke='white' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <!-- Project Introduction -->
+
+        <header class="hero">
+
+            <p class="eyebrow">Operating Systems Project</p>
+
+            <h1>Tiny Operating System</h1>
+
+            <p class="intro">
+                A custom x86 operating system developed using C and
+                Assembly, running directly in your web browser.
+            </p>
+
+            <p class="author">
+                Thiri Win · UWE Bristol · Computer Science
+            </p>
+
+        </header>
+
+
+        <!-- Operating System Demonstrations -->
+
+        <section class="demo-grid"
+                 aria-label="Operating system demonstrations">
+
+            <article class="demo-card" id="part1-card">
+
+                <p class="part-label">Worksheet 2 — Part 1</p>
+
+                <h2>Operating System Foundations</h2>
+
+                <p>
+                    Explore the foundations of a bootable operating
+                    system, including kernel initialisation,
+                    framebuffer output, text colours and integer
+                    calculations.
+                </p>
+
+                <button id="part1-button" type="button">
+                    Launch Part 1
+                </button>
+
+            </article>
+
+            <article class="demo-card featured" id="part2-card">
+
+                <p class="part-label">Worksheet 2 — Part 2</p>
+
+                <h2>Interactive Operating System</h2>
+
+                <p>
+                    Interact with the operating system through its
+                    custom keyboard driver, hardware interrupts,
+                    input buffer and command-line terminal.
+                </p>
+
+                <button id="part2-button"
+                        class="primary"
+                        type="button">
+                    Launch Part 2
+                </button>
+
+            </article>
+
+        </section>
+
+
+        <!-- User Instructions -->
+
+        <section class="panel instructions">
+
+            <h2>How to Use</h2>
+
+            <ol>
+
+                <li>
+                    Select <strong>Launch Part 1</strong>
+                    to view the operating system foundations, or
+                    <strong>Launch Part 2</strong>
+                    to try the interactive terminal.
+                </li>
+
+                <li>
+                    For Part 2, wait until the
+                    <code>myos&gt;</code> prompt appears.
+                </li>
+
+                <li>
+                    Click <strong>Activate Terminal Keyboard</strong>
+                    or inside the black screen to type directly into
+                    the operating system. Press <strong>Enter</strong>
+                    to execute a command.
+                </li>
+
+                <li>
+                    Alternatively, use the Quick Command Input
+                    below the terminal. Enter a command or select
+                    an example from the command list, then click
+                    <strong>Send</strong>.
+                </li>
+
+                <li>
+                    To test keyboard features using the virtual
+                    keyboard, enter <code>ver</code> in the input
+                    field, select <strong>Type Only</strong>,
+                    then click <strong>Tab</strong> and
+                    <strong>Enter</strong>.
+                </li>
+
+            </ol>
+
+            <p>
+                Part 1 is a visual demonstration and does not require
+                keyboard input. Part 2 accepts keyboard input through
+                the emulated PC.
+            </p>
+
+        </section>
+
+
+        <!-- Emulator Workspace -->
+
+        <div class="workspace">
+
+            <!-- Command Reference -->
+
+            <aside class="panel command-panel">
+
+                <h2>Commands to Try</h2>
+
+                <p class="muted">
+                    Available in Part 2. Select an example
+                    to fill the command field.
+                </p>
+
+                <div class="command-list">
+
+                    <button class="command-example"
+                            type="button"
+                            data-command="help">
+
+                        <code>help</code>
+                        <span>Display available commands.</span>
+
+                    </button>
+
+                    <button class="command-example"
+                            type="button"
+                            data-command="echo hello world">
+
+                        <code>echo hello world</code>
+                        <span>Print a message to the terminal.</span>
+
+                    </button>
+
+                    <button class="command-example"
+                            type="button"
+                            data-command="version">
+
+                        <code>version</code>
+                        <span>Display the operating system version.</span>
+
+                    </button>
+
+                    <button class="command-example"
+                            type="button"
+                            data-command="color pink">
+
+                        <code>color pink</code>
+                        <span>Change the terminal text colour.</span>
+
+                    </button>
+
+                    <button class="command-example"
+                            type="button"
+                            data-command="ls">
+
+                        <code>ls</code>
+                        <span>Display a simulated file listing.</span>
+
+                    </button>
+
+                    <button class="command-example"
+                            type="button"
+                            data-command="clear">
+
+                        <code>clear</code>
+                        <span>Clear the terminal screen.</span>
+
+                    </button>
+
+                </div>
+
+
+                <!-- Available Colours -->
+
+                <h3>Available Colours</h3>
+
+                <p class="muted">
+                    Red, green, blue, yellow, cyan, pink and white.
+                </p>
+
+
+                <!-- Keyboard Controls -->
+
+                <h3>Try the Keyboard Features</h3>
+
+                <p class="muted keyboard-help">
+                    Activate the terminal keyboard or use the
+                    virtual keys below the black screen.
+                </p>
+
+                <ul class="key-list">
+
+                    <li>
+                        <span>
+                            <kbd>↑</kbd>
+                            <kbd>↓</kbd>
+                        </span>
+
+                        <span>
+                            Run two commands, then press Up or Down
+                            to recall them.
+                        </span>
+                    </li>
+
+                    <li>
+                        <kbd>Tab</kbd>
+
+                        <span>
+                            Type <code>ver</code> in the terminal
+                            or use Type Only, then press Tab to
+                            complete <code>version</code>.
+                        </span>
+                    </li>
+
+                    <li>
+                        <kbd>Backspace</kbd>
+
+                        <span>
+                            Type <code>helloo</code> and remove
+                            the extra character.
+                        </span>
+                    </li>
+
+                    <li>
+                        <kbd>Enter</kbd>
+
+                        <span>
+                            Run the command currently at the prompt.
+                        </span>
+                    </li>
+
+                    <li>
+                        <kbd>F2</kbd>
+
+                        <span>
+                            Release the physical terminal keyboard.
+                        </span>
+                    </li>
+
+                </ul>
+
+            </aside>
+
+
+            <!-- Tiny OS Terminal -->
+
+            <section class="panel terminal-panel"
+                     id="terminal"
+                     aria-labelledby="terminal-title">
+
+                <header class="terminal-header">
+
+                    <h2 id="terminal-title">
+                        Tiny OS Terminal
+                    </h2>
+
+                    <span class="status"
+                          id="status-label"
+                          role="status">
+                        Not started
+                    </span>
+
+                </header>
+
+
+                <!-- Terminal Controls -->
+
+                <div class="terminal-controls"
+                     aria-label="Terminal controls">
+
+                    <button id="switch-part1" type="button">
+                        Part 1
+                    </button>
+
+                    <button id="switch-part2" type="button">
+                        Part 2
+                    </button>
+
+                    <button id="focus-button"
+                            class="primary"
+                            type="button"
+                            disabled>
+                        Activate Terminal Keyboard
+                    </button>
+
+                    <button id="restart-button"
+                            type="button"
+                            disabled>
+                        Restart
+                    </button>
+
+                    <button id="fullscreen-button"
+                            type="button"
+                            disabled>
+                        Fullscreen
+                    </button>
+
+                </div>
+
+                <p class="terminal-instruction"
+                   id="terminal-instruction"
+                   role="status">
+                    Launch Part 1 or Part 2 to begin.
+                </p>
+
+
+                <!-- Interactive Terminal Instructions -->
+
+                <div class="interaction-heading">
+
+                    <h3>Interactive Terminal</h3>
+
+                    <p class="muted">
+                        Part 2: activate the terminal keyboard or
+                        click the black screen to type directly.
+                        Press F2 to release it.
+                    </p>
+
+                </div>
+
+
+                <!-- Emulator Screen -->
+
+                <div id="screen-wrapper"
+                     class="screen-wrapper">
+
+                    <div id="fullscreen-toolbar"
+                         class="fullscreen-toolbar">
+
+                        <span>
+                            Esc to exit fullscreen ·
+                            F2 to release keyboard
+                        </span>
+
+                        <button id="exit-fullscreen" type="button">
+                            Exit Fullscreen
+                        </button>
+
+                    </div>
+
+                    <div id="screen-container"
+                         tabindex="0"
+                         role="region"
+                         aria-label="Emulated Tiny OS screen. In Part 2, press F2 to release keyboard input.">
+
+                        <div id="screen-text"></div>
+
+                        <canvas style="display: none"></canvas>
+
+                    </div>
+
+                    <div class="screen-placeholder"
+                         id="screen-placeholder">
+
+                        <strong>Tiny OS</strong>
+
+                        <p>
+                            Select a demonstration to boot
+                            the operating system.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Keyboard Status -->
+
+                <p class="keyboard-status"
+                   id="keyboard-status"
+                   role="status">
+                    Keyboard not active
+                </p>
+
+
+                <!-- Virtual Keyboard -->
+
+                <section class="virtual-keyboard"
+                         aria-labelledby="virtual-keyboard-title">
+
+                    <h3 id="virtual-keyboard-title">
+                        Virtual Keyboard
+                    </h3>
+
+                    <p class="muted">
+                        These keys act on the black terminal,
+                        not the input field. Available in Part 2.
+                    </p>
+
+                    <div class="virtual-keys">
+
+                        <button type="button"
+                                data-guest-key="up"
+                                aria-label="Up — previous command"
+                                disabled>
+                            ↑ Up
+                        </button>
+
+                        <button type="button"
+                                data-guest-key="down"
+                                aria-label="Down — next command"
+                                disabled>
+                            ↓ Down
+                        </button>
+
+                        <button type="button"
+                                data-guest-key="tab"
+                                disabled>
+                            Tab
+                        </button>
+
+                        <button type="button"
+                                data-guest-key="backspace"
+                                disabled>
+                            Backspace
+                        </button>
+
+                        <button type="button"
+                                data-guest-key="enter"
+                                disabled>
+                            Enter
+                        </button>
+
+                    </div>
+
+                    <p class="muted keyboard-example">
+                        Try it: enter <code>ver</code> below,
+                        select <strong>Type Only</strong>,
+                        then select <strong>Tab</strong> and
+                        <strong>Enter</strong> here.
+                    </p>
+
+                    <p id="virtual-key-status"
+                       class="send-status"
+                       role="status"></p>
+
+                </section>
+
+
+                <!-- Quick Command Input -->
+
+                <form id="command-form"
+                      class="command-form">
+
+                    <h3>Quick Command Input</h3>
+
+                    <label for="command-input">
+                        Type a command
+                    </label>
+
+                    <div class="command-entry">
+
+                        <span class="prompt-label"
+                              aria-hidden="true">
+                            myos&gt;
+                        </span>
+
+                        <input id="command-input"
+                               type="text"
+                               maxlength="60"
+                               placeholder="e.g. echo hello world"
+                               autocapitalize="off"
+                               autocomplete="off"
+                               spellcheck="false"
+                               aria-describedby="command-hint send-status"
+                               disabled>
+
+                        <button id="type-only-button"
+                                type="button"
+                                disabled>
+                            Type Only
+                        </button>
+
+                        <button id="send-button"
+                                class="primary"
+                                type="submit"
+                                disabled>
+                            Send
+                        </button>
+
+                    </div>
+
+                    <p id="command-hint" class="muted">
+
+                        <strong>Send:</strong> types and runs the command.
+
+                        <strong>Type Only:</strong> types without running
+                        it, so you can test Tab, Backspace or Enter.
+
+                        Start with a blank terminal prompt.
+                        This field supports lowercase letters,
+                        numbers and spaces.
+
+                    </p>
+
+                    <p id="send-status"
+                       class="send-status"
+                       role="status"></p>
+
+                </form>
+
+                <p class="muted reset-note">
+                    Switching between demonstrations or restarting
+                    resets the current operating system session.
+                </p>
+
+            </section>
+
+        </div>
+
+
+        <!-- Technical Highlights -->
+
+        <section class="panel">
+
+            <h2>Technical Highlights</h2>
+
+            <div class="highlight-grid">
+
+                <article>
+                    <h3>Bootable Kernel</h3>
+
+                    <p>
+                        A 32-bit x86 kernel loaded using GRUB
+                        and the Multiboot boot process.
+                    </p>
+                </article>
+
+                <article>
+                    <h3>VGA Framebuffer</h3>
+
+                    <p>
+                        Custom text output, cursor positioning,
+                        screen scrolling and colour handling.
+                    </p>
+                </article>
+
+                <article>
+                    <h3>Hardware Interrupts</h3>
+
+                    <p>
+                        Keyboard interrupt handling using the
+                        Interrupt Descriptor Table and
+                        Programmable Interrupt Controller.
+                    </p>
+                </article>
+
+                <article>
+                    <h3>Interactive Terminal</h3>
+
+                    <p>
+                        Command processing, input buffering,
+                        command history and tab completion.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- Technologies Used -->
+
+        <section class="panel">
+
+            <h2>Technologies Used</h2>
+
+            <ul class="tech-list">
+
+                <li>C</li>
+                <li>NASM</li>
+                <li>x86 Assembly</li>
+                <li>GCC</li>
+                <li>GNU LD</li>
+                <li>GRUB</li>
+                <li>Makefile</li>
+                <li>QEMU</li>
+                <li>WebAssembly</li>
+                <li>v86</li>
+
+            </ul>
+
+        </section>
+
+
+        <!-- Footer -->
+
+        <footer>
+            Developed by Thiri Win · Computer Science
+        </footer>
+
+    </main>
+
+    <script src="emulator/libv86.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>

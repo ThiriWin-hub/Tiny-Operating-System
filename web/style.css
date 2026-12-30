@@ -1,0 +1,810 @@
+/* Colour Variables */
+
+:root {
+    --background: #f6f4fa;
+    --surface: #ffffff;
+    --purple: #795bb0;
+    --purple-dark: #654797;
+    --purple-light: #ece6f7;
+    --text: #302b3d;
+    --muted: #706a79;
+    --border: #e3deeb;
+    --success: #34734e;
+}
+
+
+/* Base Styles */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1440px;
+    margin: auto;
+    padding: 48px 36px 24px;
+}
+
+h1, h2, h3, p {
+    margin: 0;
+}
+
+h1 {
+    font-size: clamp(2.1rem, 4vw, 3.2rem);
+    line-height: 1.15;
+    margin: 14px 0 16px;
+}
+
+h2 {
+    font-size: 1.45rem;
+    line-height: 1.3;
+    margin-bottom: 14px;
+}
+
+h3 {
+    font-size: 1.08rem;
+    line-height: 1.4;
+}
+
+p {
+    overflow-wrap: break-word;
+}
+
+
+/* Project Introduction */
+
+.hero {
+    margin-bottom: 36px;
+}
+
+.eyebrow {
+    color: var(--purple-dark);
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    font-weight: bold;
+    letter-spacing: 0.13em;
+}
+
+.intro {
+    font-size: 1.15rem;
+    max-width: 820px;
+    color: var(--muted);
+}
+
+.author {
+    margin-top: 8px;
+    color: var(--muted);
+}
+
+
+/* Demonstration Cards */
+
+.demo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.demo-card,
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 28px;
+    min-width: 0;
+}
+
+.demo-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.demo-card h2 {
+    margin: 0;
+}
+
+.demo-card p:not(.part-label) {
+    color: var(--muted);
+    flex: 1;
+}
+
+.demo-card .part-label {
+    font-size: 0.86rem;
+    font-weight: bold;
+    color: var(--purple-dark);
+}
+
+.demo-card.featured {
+    background: var(--purple-light);
+    border-color: #c9b9df;
+}
+
+.demo-card.selected {
+    border-color: var(--purple);
+    box-shadow: 0 0 0 2px #795bb020;
+}
+
+
+/* Buttons */
+
+button {
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: var(--purple-light);
+    color: var(--purple-dark);
+    font: inherit;
+    font-size: 0.93rem;
+    padding: 10px 17px;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+button.primary {
+    color: white;
+    background: var(--purple-dark);
+}
+
+button:not(:disabled):hover {
+    background: #ded2f1;
+}
+
+button.primary:not(:disabled):hover {
+    background: #553778;
+}
+
+button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+button:focus-visible,
+input:focus-visible,
+#screen-container:focus-visible {
+    outline: 3px solid #ae96d0;
+    outline-offset: 3px;
+}
+
+button[aria-pressed="true"] {
+    border-color: var(--purple);
+    font-weight: bold;
+}
+
+
+/* Instructions */
+
+.panel {
+    margin-bottom: 24px;
+}
+
+.instructions ol {
+    margin: 0 0 12px;
+    padding-left: 24px;
+}
+
+.instructions li {
+    margin-bottom: 5px;
+}
+
+.instructions > p,
+.muted {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+code, kbd {
+    font-family: Consolas, "Courier New", monospace;
+}
+
+code {
+    color: var(--purple-dark);
+    font-weight: bold;
+}
+
+
+/* Emulator Workspace */
+
+.workspace {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+
+/* Command Reference */
+
+.command-panel h3 {
+    margin-top: 24px;
+    margin-bottom: 10px;
+}
+
+.command-list {
+    display: grid;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.command-example {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    padding: 14px;
+    text-align: left;
+    background: var(--background);
+    border-color: var(--border);
+}
+
+.command-example code {
+    font-size: 0.94rem;
+    overflow-wrap: anywhere;
+}
+
+.command-example span {
+    font-size: 0.84rem;
+    color: var(--muted);
+}
+
+.command-example:disabled {
+    opacity: 1;
+    cursor: default;
+}
+
+
+/* Keyboard Reference */
+
+.keyboard-help {
+    margin-bottom: 12px;
+}
+
+.key-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+}
+
+.key-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    font-size: 0.82rem;
+}
+
+.key-list li > :first-child {
+    flex-shrink: 0;
+}
+
+kbd {
+    display: inline-block;
+    background: var(--background);
+    border: 1px solid var(--border);
+    color: var(--purple-dark);
+    border-radius: 4px;
+    padding: 3px 5px;
+    font-size: 0.78rem;
+}
+
+
+/* Terminal Panel */
+
+.terminal-panel {
+    padding: 24px;
+    scroll-margin-top: 20px;
+}
+
+.terminal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.terminal-header h2 {
+    margin: 0;
+}
+
+
+/* Emulator Status */
+
+.status {
+    padding: 5px 12px;
+    border-radius: 100px;
+    background: var(--purple-light);
+    color: var(--purple-dark);
+    font-size: 0.8rem;
+    white-space: nowrap;
+}
+
+.status.ready {
+    background: #e2f4e8;
+    color: var(--success);
+}
+
+.status.error {
+    background: #fce8e8;
+    color: #942f2f;
+}
+
+
+/* Terminal Controls */
+
+.terminal-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 14px;
+}
+
+.terminal-controls button {
+    padding: 9px 13px;
+}
+
+.terminal-instruction {
+    background: #f0ebf9;
+    color: var(--purple-dark);
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    font-size: 0.9rem;
+}
+
+
+/* Interaction Heading */
+
+.interaction-heading {
+    margin-bottom: 12px;
+}
+
+.interaction-heading h3,
+.virtual-keyboard h3,
+.command-form h3 {
+    margin-bottom: 5px;
+}
+
+
+/* Emulator Screen */
+
+.screen-wrapper {
+    position: relative;
+    background: #000000;
+    border-radius: 12px;
+    min-width: 0;
+}
+
+#screen-container {
+    min-height: 470px;
+    background: #000000;
+    color: white;
+    border-radius: inherit;
+    overflow: auto;
+    padding: 20px;
+}
+
+#screen-container.keyboard-active {
+    outline: 3px solid #ae96d0;
+    outline-offset: 2px;
+}
+
+#screen-text {
+    white-space: pre;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 14px;
+    line-height: 17px;
+    min-width: max-content;
+}
+
+#screen-text > div {
+    white-space: pre;
+}
+
+#screen-container canvas {
+    display: block;
+    max-width: none;
+}
+
+#screen-container canvas[hidden] {
+    display: none !important;
+}
+
+
+/* Emulator Placeholder */
+
+.screen-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #eee7ff;
+    padding: 24px;
+    pointer-events: none;
+}
+
+.screen-placeholder strong {
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+}
+
+.screen-placeholder p {
+    font-size: 0.92rem;
+}
+
+.screen-placeholder[hidden] {
+    display: none;
+}
+
+
+/* Keyboard Status */
+
+.keyboard-status {
+    margin-top: 12px;
+    font-size: 0.85rem;
+    color: var(--muted);
+    font-weight: bold;
+}
+
+.keyboard-status.active {
+    color: var(--success);
+}
+
+
+/* Virtual Keyboard */
+
+.virtual-keyboard {
+    margin-top: 16px;
+    padding: 15px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.virtual-keys {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.virtual-keys button {
+    min-height: 44px;
+    padding: 9px 6px;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+.virtual-keys button:active:not(:disabled) {
+    background: #d0bde9;
+}
+
+.keyboard-example {
+    margin-top: 10px;
+    font-size: 0.82rem;
+}
+
+
+/* Quick Command Input */
+
+.command-form {
+    margin-top: 16px;
+    padding: 15px;
+    background: var(--background);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+}
+
+.command-form h3 {
+    margin-bottom: 10px;
+}
+
+.command-form label {
+    display: block;
+    font-weight: bold;
+    font-size: 0.92rem;
+    margin-bottom: 7px;
+}
+
+.command-entry {
+    display: flex;
+    min-width: 0;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.prompt-label {
+    color: var(--purple-dark);
+    font-family: monospace;
+    font-weight: bold;
+}
+
+.command-entry input {
+    min-width: 80px;
+    flex: 1;
+    padding: 10px 12px;
+    background: white;
+    border: 1px solid #cbbfdd;
+    border-radius: 7px;
+    font: inherit;
+    font-size: 16px;
+    color: var(--text);
+}
+
+.command-entry input:disabled {
+    background: #eeeaf3;
+}
+
+#type-only-button {
+    border: 1px solid #cbbfdd;
+}
+
+.command-form .muted {
+    margin-top: 8px;
+    font-size: 0.79rem;
+}
+
+.send-status {
+    font-size: 0.85rem;
+    color: var(--purple-dark);
+    margin-top: 6px;
+}
+
+.send-status:empty {
+    display: none;
+}
+
+.send-status.error {
+    color: #942f2f;
+}
+
+.reset-note {
+    margin-top: 12px;
+    font-size: 0.82rem;
+}
+
+
+/* Fullscreen Mode */
+
+.fullscreen-toolbar {
+    display: none;
+}
+
+.screen-wrapper:fullscreen {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    background: #000000;
+}
+
+.screen-wrapper:fullscreen .fullscreen-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 20px;
+    color: #dddddd;
+    font-size: 0.85rem;
+    background: #19171e;
+}
+
+.screen-wrapper:fullscreen #screen-container {
+    flex: 1;
+    min-height: 0;
+    padding: 28px;
+}
+
+.screen-wrapper:fullscreen #screen-text {
+    font-size: 16px;
+    line-height: 20px;
+}
+
+
+/* Technical Highlights */
+
+.highlight-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.highlight-grid article {
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 17px;
+}
+
+.highlight-grid h3 {
+    color: var(--purple-dark);
+    margin-bottom: 8px;
+}
+
+.highlight-grid p {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+
+/* Technologies Used */
+
+.tech-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.tech-list li {
+    background: var(--purple-light);
+    border-radius: 100px;
+    padding: 6px 14px;
+    font-size: 0.86rem;
+    color: var(--purple-dark);
+}
+
+
+/* Footer */
+
+footer {
+    color: var(--muted);
+    text-align: center;
+    font-size: 0.88rem;
+    padding: 18px 0;
+}
+
+
+/* Responsive Design — Small Laptops */
+
+@media (max-width: 1100px) {
+
+    .workspace {
+        grid-template-columns: 245px minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .container {
+        padding: 36px 24px 20px;
+    }
+
+    .highlight-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* Responsive Design — Tablets */
+
+@media (max-width: 800px) {
+
+    .workspace {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+
+    .terminal-panel {
+        grid-row: 1;
+    }
+
+    .demo-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .command-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #screen-container {
+        min-height: 390px;
+    }
+
+}
+
+
+/* Responsive Design — Virtual Keyboard */
+
+@media (max-width: 600px) {
+
+    .virtual-keys {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .command-entry input {
+        flex: 1 1 calc(100% - 60px);
+        min-width: 0;
+    }
+
+    .command-entry button {
+        flex: 1;
+    }
+
+}
+
+
+/* Responsive Design — Mobile Phones */
+
+@media (max-width: 480px) {
+
+    .container {
+        padding: 25px 14px 16px;
+    }
+
+    .panel,
+    .demo-card {
+        padding: 16px;
+        border-radius: 13px;
+    }
+
+    .terminal-controls button {
+        flex: 1 1 auto;
+        padding: 9px;
+    }
+
+    .command-list,
+    .highlight-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #screen-container {
+        padding: 12px;
+        min-height: 320px;
+    }
+
+    #screen-text {
+        font-size: 10px;
+        line-height: 13px;
+    }
+
+    .screen-wrapper:fullscreen #screen-text {
+        font-size: 12px;
+        line-height: 15px;
+    }
+
+    .screen-wrapper:fullscreen #screen-container {
+        padding: 12px;
+    }
+
+    .screen-wrapper:fullscreen .fullscreen-toolbar {
+        padding: 8px;
+    }
+
+    .screen-wrapper:fullscreen .fullscreen-toolbar button {
+        padding: 7px;
+    }
+
+}
+
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+
+}
